@@ -1,0 +1,10 @@
+# Salesforce credentials & local state
+.sf/
+.sfdx/
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+*.log
+coverage/
