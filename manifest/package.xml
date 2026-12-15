@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types>
+    <members>Case.Issue_Category__c</members>
+    <members>Case.Store_Area__c</members>
+    <members>Case.Product_Name__c</members>
+    <name>CustomField</name>
+  </types>
+  <types>
+    <members>RetailOps_360_High_Priority_Case_Follow_Up</members>
+    <name>Flow</name>
+  </types>
+  <version>65.0</version>
+</Package>
