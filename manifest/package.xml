@@ -12,10 +12,12 @@
   </types>
   <types>
     <members>RetailOpsBridge</members>
+    <members>RetailOpsPilot</members>
     <name>ApexClass</name>
   </types>
   <types>
     <members>RetailOpsDesk</members>
+    <members>RetailOpsPilotDesk</members>
     <name>ApexPage</name>
   </types>
   <version>68.0</version>

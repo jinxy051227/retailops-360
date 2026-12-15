@@ -3,6 +3,10 @@
 
 売場で確認が必要な問い合わせを担当者に引き継ぎ、誰がいつまでに折り返すかを記録する Salesforce Developer Edition の個人制作デモです。架空のスーパーで、20名が早番と遅番に分かれて働く場面を想定しました。
 
+**開発組織での試験運用**　[操作手順と制約](docs/pilot.md) · [検証記録](docs/verification.md)
+
+`/apex/RetailOpsPilotDesk` では、架空の問い合わせを Salesforce に保存し、担当者が交代しても処理経緯を確認できます。以下のダウンロード版はブラウザー内で完結します。
+
 ## まずはデモを試す
 
 [日本語デモをダウンロード](https://raw.githubusercontent.com/jinxy051227/retailops-360/main/demo/RetailOps360.html)してブラウザーで開きます。ソースが表示される場合は [HTML ファイル](demo/RetailOps360.html) の **Download raw file** から保存できます。インストールやログインは不要です。

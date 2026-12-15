@@ -1,0 +1,33 @@
+<apex:page controller="RetailOpsPilot" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html lang="ja"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>RetailOps | 店舗運用テスト</title>
+<style>/* STYLE */
+header{flex-wrap:wrap}.alert{color:#992c21;background:#fff0e7;padding:11px 14px;border-radius:8px;margin-bottom:15px}#notice:empty{display:none}.stat{gap:8px}.case{padding:15px 17px}.case b{display:block}.queue{max-height:580px}select{max-width:100%}#status{padding:9px 0}button.active{background:#163a51;color:white}.queue small{overflow-wrap:anywhere}label{display:block;margin:8px 0}.pad .row{margin-top:12px}hr{border:0;border-top:1px solid #dde5ec;margin:18px 0}.history{border-left:2px solid #bfdcd6;padding:0 0 13px 12px}input{max-width:100%}.history p{font-size:13px}.quote{max-height:165px;overflow:auto}.loglist{max-height:225px;overflow:auto}.bar button{padding:6px 10px}#status{min-height:35px}.case.sel{border-left:4px solid #048575;box-shadow:none}dialog{max-height:90vh;overflow-y:auto}</style></head>
+<body>
+<header><span class="logo"></span><strong>RetailOps <b>360</b></strong><span class="pill yellow">試験運用</span><span id="access" class="push"></span><b id="now"></b></header>
+<main>
+<div class="pair"><h1>店舗対応・引き継ぎ</h1><div class="row"><button id="refresh">更新</button><button class="primary" id="newcase">＋ 受付を登録</button></div></div>
+<div id="status" class="muted" role="status">Salesforce に接続中…</div>
+<div id="notice" class="alert" role="alert"></div>
+<section class="stats" id="stats"></section>
+<div class="grid">
+<section class="card"><div class="bar"><button id="current" class="active">未完了</button><button id="archive">完了済み</button><select id="area" aria-label="売場" class="push"></select></div>
+<div class="pad" style="padding-bottom:10px"><input id="query" type="search" placeholder="ケース番号・内容・担当者で検索" style="width:100%"/></div>
+<div id="cases" class="queue"></div></section>
+<section class="card" id="detail"><p class="pad">受付を選択してください。</p></section></div>
+<footer>開発組織に保存されます。架空の事例のみ使用してください。外部送信はありません。時刻は日本時間です。</footer>
+</main>
+<dialog id="create"><div class="pair"><h2>受付を登録</h2><button id="cancel">閉じる</button></div>
+<p class="muted">架空データ専用 • 氏名・連絡先などを入力しないでください。</p>
+<div class="row" style="margin-top:12px"><button id="ex1">品質の申告</button><button id="ex2">在庫照会</button><button id="ex3">会計の誤り</button></div>
+<textarea maxlength="500" id="message" placeholder="お問い合わせ内容"></textarea>
+<div id="suggest" class="box"></div>
+<div class="row"><label>売場 <select id="dept"></select></label><label>分類 <select id="type"></select></label></div>
+<label><input type="checkbox" id="urgent"/> 高優先度 • 折り返しを作成</label>
+<p class="muted">入力変更時は分類を再提案します。苦情は高優先度になります。</p><p id="issue" class="hot" role="alert"></p>
+<button class="primary" id="submit" style="margin-top:16px">確認して Salesforce に保存</button>
+</dialog>
+<script>
+/* ENGINE */
+/* PILOT */
+</script></body></html>
+</apex:page>

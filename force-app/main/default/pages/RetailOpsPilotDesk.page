@@ -1,0 +1,194 @@
+<apex:page controller="RetailOpsPilot" showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html lang="ja"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>RetailOps | 店舗運用テスト</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#192d40;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}header,nav,.row,.bar,.pair{display:flex;align-items:center;gap:12px}header{padding:16px 4%;background:#102b3e;color:white}header strong{font:700 21px Arial;letter-spacing:-.6px}header b{color:#68e3bf}header small{color:#c4dbde}.push{margin-left:auto}.logo{width:32px;height:32px;background:conic-gradient(#65e6bd 0 72%,#fff 72%);border-radius:50%;border:1px solid transparent;mask:radial-gradient(transparent 40%,black 42%)}main{max-width:1360px;margin:auto;padding:22px 4%}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.03em}h2{font-size:17px}h3{font-size:14px}small,.muted,footer{color:#586f81;font-size:12px}button,textarea,input,select{font:inherit;color:inherit;border:1px solid #d3dfe5;border-radius:8px;padding:8px 13px;background:white}button{cursor:pointer;font-size:13px;font-weight:600;transition:.16s}button:hover{border-color:#10816f;background:#effbf7}button:disabled{cursor:default;opacity:.55}button.primary{background:#087664;color:white;border-color:#087664}button.primary:hover{background:#06594d}nav{gap:24px;border-bottom:1px solid #d3dfe5;margin-top:12px}nav button{padding:11px 1px;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;color:#62778b}nav .on{border-color:#087664;color:#087664}.stats,.grid,.two{display:grid;gap:16px;align-items:start}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}.card,.stat{background:white;border:1px solid #dae4e9;border-radius:13px;box-shadow:0 3px 7px #16354704;min-width:0}.stat{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;border-left:4px solid #426890}.stat strong{font-size:26px}.stat:nth-child(2){border-color:#dae4e9;border-left-color:#dd9b3f}.stat:nth-child(3){border-left-color:#dd5b44}.stat:nth-child(4){border-left-color:#07937a}.grid{grid-template-columns:1.08fr 1fr}.two{grid-template-columns:1fr 1fr}.bar{padding:16px 20px;border-bottom:1px solid #e5ebef;flex-wrap:wrap}.pad{padding:19px 21px}.pill{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;color:#216586;background:#e7f2f9;white-space:nowrap}.red{color:#ac3624;background:#fff0eb}.green{color:#086752;background:#e0f6ed}.yellow{background:#fff3d8;color:#875300}.case{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;text-align:left;border:0;border-bottom:1px solid #e7edf1;border-radius:0;padding:15px 18px;align-items:center;font-weight:400}.case.sel{background:#ecf8f5;box-shadow:inset 4px 0 #08826b}.case b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}.case small:last-child{text-align:right}.queue{max-height:532px;overflow:auto}.row{flex-wrap:wrap}.pair{justify-content:space-between;flex-wrap:wrap}textarea{width:100%;resize:vertical;display:block;margin:10px 0;min-height:65px}p{overflow-wrap:anywhere;white-space:pre-wrap}.quote{font-size:17px;line-height:1.65;font-weight:600;margin:15px 0}.box{background:#f2f6f9;padding:14px;border-radius:9px;margin:14px 0}.box p{margin-top:6px}.log{display:grid;grid-template-columns:52px 1fr;font-size:13px;padding:5px 0;overflow-wrap:anywhere}.log time{color:#648097}.track{background:#eaf0f4;height:9px;border-radius:8px;margin:8px 0 18px}.track div{background:#158776;height:100%;border-radius:8px}.staff{border-top:1px solid #e7edf1;padding:9px 0}.staff b{min-width:42px}dialog{width:min(540px,92%);border:none;padding:24px;color:inherit;border-radius:14px}dialog::backdrop{background:#102b3e80}footer{margin:20px 0}.hot{color:#ae3821}#stamp{font-size:20px}#hint{margin-top:7px}input[type=file]{max-width:100%}details{margin-top:14px}summary{cursor:pointer}select{padding:6px}#probe{margin-top:15px}
+@media(max-width:820px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:10px}.queue{max-height:272px}header small{display:none}nav{gap:17px}header{gap:7px}main{padding-top:15px}h1{font-size:20px}.bar,.pad{padding:14px}.stat strong{font-size:22px}.row{gap:7px}nav button{font-size:12px}#stamp{font-size:17px}}
+
+header{flex-wrap:wrap}.alert{color:#992c21;background:#fff0e7;padding:11px 14px;border-radius:8px;margin-bottom:15px}#notice:empty{display:none}.stat{gap:8px}.case{padding:15px 17px}.case b{display:block}.queue{max-height:580px}select{max-width:100%}#status{padding:9px 0}button.active{background:#163a51;color:white}.queue small{overflow-wrap:anywhere}label{display:block;margin:8px 0}.pad .row{margin-top:12px}hr{border:0;border-top:1px solid #dde5ec;margin:18px 0}.history{border-left:2px solid #bfdcd6;padding:0 0 13px 12px}input{max-width:100%}.history p{font-size:13px}.quote{max-height:165px;overflow:auto}.loglist{max-height:225px;overflow:auto}.bar button{padding:6px 10px}#status{min-height:35px}.case.sel{border-left:4px solid #048575;box-shadow:none}dialog{max-height:90vh;overflow-y:auto}</style></head>
+<body>
+<header><span class="logo"></span><strong>RetailOps <b>360</b></strong><span class="pill yellow">試験運用</span><span id="access" class="push"></span><b id="now"></b></header>
+<main>
+<div class="pair"><h1>店舗対応・引き継ぎ</h1><div class="row"><button id="refresh">更新</button><button class="primary" id="newcase">＋ 受付を登録</button></div></div>
+<div id="status" class="muted" role="status">Salesforce に接続中…</div>
+<div id="notice" class="alert" role="alert"></div>
+<section class="stats" id="stats"></section>
+<div class="grid">
+<section class="card"><div class="bar"><button id="current" class="active">未完了</button><button id="archive">完了済み</button><select id="area" aria-label="売場" class="push"></select></div>
+<div class="pad" style="padding-bottom:10px"><input id="query" type="search" placeholder="ケース番号・内容・担当者で検索" style="width:100%"/></div>
+<div id="cases" class="queue"></div></section>
+<section class="card" id="detail"><p class="pad">受付を選択してください。</p></section></div>
+<footer>開発組織に保存されます。架空の事例のみ使用してください。外部送信はありません。時刻は日本時間です。</footer>
+</main>
+<dialog id="create"><div class="pair"><h2>受付を登録</h2><button id="cancel">閉じる</button></div>
+<p class="muted">架空データ専用 • 氏名・連絡先などを入力しないでください。</p>
+<div class="row" style="margin-top:12px"><button id="ex1">品質の申告</button><button id="ex2">在庫照会</button><button id="ex3">会計の誤り</button></div>
+<textarea maxlength="500" id="message" placeholder="お問い合わせ内容"></textarea>
+<div id="suggest" class="box"></div>
+<div class="row"><label>売場 <select id="dept"></select></label><label>分類 <select id="type"></select></label></div>
+<label><input type="checkbox" id="urgent"/> 高優先度 • 折り返しを作成</label>
+<p class="muted">入力変更時は分類を再提案します。苦情は高優先度になります。</p><p id="issue" class="hot" role="alert"></p>
+<button class="primary" id="submit" style="margin-top:16px">確認して Salesforce に保存</button>
+</dialog>
+<script>
+// Small, inspectable character n-gram classifier. Reply eligibility is independent.
+const corpus = {
+  Complaint:['商品が傷んでいた','店員の対応に不満です','返品したい','レジで二重請求された','値札と金額が違います','レシートが間違っています','割れていました','投诉服务态度','多收了钱','坏了想退货'],
+  'Out of Stock':['棚にありません','売り切れです','再入荷はいつ','欠品している','品切れでした','入荷予定はありますか','什么时候补货','缺货了','卖光了'],
+  'Product Inquiry':['在庫ありますか','何個残っていますか','取り扱いがありますか','産地を教えてください','売り場はどこ','商品の価格が知りたい','まだありますか','还有库存吗','产地是哪里','多少钱'],
+  Other:['営業時間は何時まで','駐車場を利用したい','落とし物をしました','店舗への行き方','開店時間は何時','ポイントカードについて','几点开门','丢了东西']
+};
+const departments=['水産','青果','日配','レジ','受付'];
+const apiAreas=['Seafood','Produce','Grocery','Checkout','Other'];
+const labels={'Product Inquiry':'商品照会','Out of Stock':'欠品',Complaint:'苦情',Other:'その他'};
+const catalog=[
+ ['サーモン',0,8,'サーモン|三文鱼|鮭'],['まぐろ',0,0,'まぐろ|マグロ|金枪鱼'],
+ ['りんご',1,15,'りんご|リンゴ|苹果'],['トマト',1,5,'トマト|西红柿'],
+ ['牛乳',2,6,'牛乳|牛奶'],['卵',2,0,'卵|たまご|鸡蛋']
+];
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\s?？。、!！,.]/g,'')}
+function vector(s){
+  let v=new Map(),str=norm(s);
+  for(let n of [1,2,3])for(let i=0;i<=str.length-n;i++){
+    const k=str.slice(i,i+n);
+    v.set(k,(v.get(k)||0)+n);
+  }
+  const mag=Math.hypot(...v.values())||1;
+  for(const [k,x] of v)v.set(k,x/mag);
+  return v;
+}
+const training=Object.entries(corpus).flatMap(([cat,rows])=>rows.map(s=>[cat,vector(s)]));
+function classify(raw,stock){
+  const t=norm(raw), v=vector(t);
+  const [guess,score]=training.map(([cat,b])=>[cat,[...b].reduce((a,[k,x])=>a+x*(v.get(k)||0),0)]).sort((a,b)=>b[1]-a[1])[0];
+  const risk=/腹痛|お腹|腹が|吐|下痢|発熱|体調|具合が|気分が|気持ち悪|アレル|異物|異臭|変な匂|臭い|食中毒|腐|カビ|かび|怪我|けが|出血|虫が|ガラス|期限切れ|肚子|不舒服|过敏|中毒|发霉|异味|受伤|异物|食べた.*痛|腹泻|拉肚|呕吐|骨が刺|体調不良/.test(t);
+  const complaint=risk||/苦情|クレーム|態度|返金|返品|二重|違う|不良|破損|投诉|退款|多收|退货/.test(t);
+  const item=catalog.findIndex(p=>new RegExp(p[3]).test(t));
+  const dept=/会計|レジ|請求|レシート|收银|多收/.test(t)?3:item>=0?catalog[item][1]:/魚|刺身|寿司/.test(t)?0:/野菜|果物/.test(t)?1:/乳製品|ヨーグルト/.test(t)?2:4;
+  let cat=complaint?'Complaint':/売り切|入荷|欠品|品切|缺货|补货/.test(t)?'Out of Stock':score<.19?'Other':guess;
+  let answer='',source='',reason=risk?'安全に関する表現を検出。責任者が確認':complaint?'苦情のため担当者が確認':'類似例から分類。担当者が確認';
+  if(/^(今日の)?(営業時間(は|を教えてください|は何時まで)?|何時まで営業していますか|几点开门|营业时间)$/.test(t)){
+    cat='Other';answer=/几点|营业/.test(t)?'本模拟店营业时间为 7:00–23:00。':'当店の営業時間は7時から23時までです。';source='店舗 FAQ • 営業時間';
+  }
+  if(item>=0 && (new RegExp("^(今天)?还有("+catalog[item][3]+")吗$").test(t)||new RegExp('^(今日|今天|今天还有|还有)?('+catalog[item][3]+')(の|は|还有|还有没有)?(在庫はありますか|はまだありますか|在庫はまだありますか|在庫ありますか|在庫|ありますか|まだありますか|有货吗|库存吗|还有吗|有库存吗|有吗)$').test(t))){
+    const q=stock[item],name=catalog[item][0];
+    cat=q?'Product Inquiry':'Out of Stock';
+    answer=/吗$/.test(t)?(q?'模拟库存剩余 '+q+' 件，实际数量以卖场为准。':'模拟库存为零，暂无补货日期。'):
+      name+(q?'の登録在庫は'+q+'点です。売場の状況により変動します。':'は現在品切れです。次回入荷日は未定です。');
+    source='在庫台帳 • '+name+' / '+q;
+  }
+  if(answer)reason='定型の質問に一致';
+  return {cat,dept,risk,high:!answer&&(complaint||cat==='Complaint'||/至急|急ぎ|折り返|紧急|回电/.test(t)),answer,source,reason,item};
+}
+
+const el=id=>document.getElementById(id), h=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=ms=>new Date(ms).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const tag=(t,k='')=>'<span class="pill '+k+'">'+h(t)+'</span>';
+const opts=(keys,values)=>keys.map((k,i)=>'<option value="'+k+'">'+values[i]+'</option>').join('');
+el('area').innerHTML='<option value="">全部門</option>'+opts(apiAreas,departments);
+el('dept').innerHTML=opts(apiAreas,departments);
+el('type').innerHTML=opts(Object.keys(labels),Object.values(labels));
+let data={items:[]},active,closed=false,busy=false,key='',saved=0,offset=0;
+const drafts=new Map(),now=()=>Date.now()+offset;
+const invoke=(name,...values)=>new Promise((ok,no)=>RetailOpsPilot[name](...values,(v,event)=>{
+  if(event.status)ok(v);
+  else no(new Error('保存・取得に失敗しました。権限と更新内容を確認し、再読込してください。'));
+},{escape:false,timeout:30000}));
+function lock(flag){
+  busy=flag;
+  document.querySelectorAll('button').forEach(b=>b.disabled=flag);
+}
+function state(c){
+  if(closed)return tag('完了','green');
+  if(c.due&&now()>c.due)return tag('期限超過','red');
+  if(c.high&&!c.due)return tag('要確認','red');
+  if(c.waiting)return tag('引継待ち','yellow');
+  return c.high?tag('折り返し','yellow'):tag('通常');
+}
+const areaName=c=>departments[apiAreas.indexOf(c.area)]||'未分類';
+function render(){
+  const text=el('query').value.toLowerCase(),area=el('area').value;
+  const list=data.items.filter(c=>(!area||area===c.area)&&[c.number,c.owner,c.text].join(' ').toLowerCase().includes(text))
+    .sort((a,b)=>closed?b.created-a.created:(a.due||Infinity)-(b.due||Infinity)||a.created-b.created);
+  const current=list.find(c=>c.id===active)||list[0];
+  active=current?.id;
+  el('access').textContent=data.lead?'責任者権限':'担当者権限';
+  el('now').textContent=fmt(now())+' JST';
+  el('archive').className=closed?'active':'';
+  el('current').className=closed?'':'active';
+  const stats=[[closed?'完了済み':'対応中',list.length],['高優先度',list.filter(c=>c.high).length],closed?['苦情',list.filter(c=>c.cat==='Complaint').length]:['期限超過',list.filter(c=>c.due&&now()>c.due).length],closed?['自分の担当',list.filter(c=>c.mine).length]:['引継待ち',list.filter(c=>c.waiting).length]];
+  el('stats').innerHTML=stats.map(([label,n])=>'<div class="stat">'+label+'<strong>'+n+'</strong></div>').join('');
+  el('cases').innerHTML=list.map(c=>'<button class="case '+(c===current?'sel':'')+'" data-pick="'+h(c.id)+'"><b>'+h(c.text)+'</b>'+state(c)+'<small>#'+h(c.number)+'　'+areaName(c)+' · '+h(c.owner)+'</small><small>'+fmt(c.created)+'</small></button>').join('')||'<p class="pad">該当するケースはありません。</p>';
+  el('detail').innerHTML=current?detail(current):'<p class="pad">「＋ 受付を登録」で架空のケースを追加できます。</p>';
+  if(current&&el('note')){
+    el('note').value=drafts.get(current.id)||'';
+    el('note').oninput=()=>drafts.set(current.id,el('note').value);
+  }
+  if(busy)lock(true);
+}
+function detail(c){
+  const can=c.mine||data.lead,restricted=c.cat==='Complaint'&&!data.lead;
+  const button=(op,label,primary='')=>'<button class="'+primary+'" data-action="'+op+'">'+label+'</button>';
+  return '<div class="bar"><h2>#'+h(c.number)+'　'+areaName(c)+'</h2>'+state(c)+(c.waiting?tag('引き継ぎ依頼中','yellow'):'')+'</div><div class="pad">'+
+    '<div class="pair"><span>'+tag(labels[c.cat]||'その他')+'　'+h(c.owner)+'</span><small>'+fmt(c.created)+' 受付</small></div>'+
+    '<p class="quote">'+h(c.text)+'</p>'+
+    (!closed&&c.due?'<p class="box">折り返し期限　<b>'+fmt(c.due)+'</b>　'+(now()>c.due?'責任者に報告してください':'残り '+Math.ceil((c.due-now())/60000)+' 分')+'</p>':'')+
+    (!closed&&c.cat==='Complaint'?'<p class="alert">責任者による確認と完了操作が必要です。顧客に自動送信しません。</p>':'')+
+    (!closed&&(can||c.waiting)?'<textarea id="note" maxlength="500" placeholder="処理結果・引き継ぎ事項を入力（必須）"></textarea><div class="row">'+
+      (!c.mine&&(data.lead||c.waiting)?button('take','自分が引き受ける'):'')+
+      (can?button('note','メモを保存')+(!c.high?button('raise','高優先度に変更'):'')+(!c.waiting?button('handoff','引き継ぎ依頼'):'')+(!restricted?button('finish','確認して完了','primary'):''):'')+'</div>':'')+
+    '<hr/><h3>内部記録</h3><div class="loglist">'+c.history.map(([t,u,msg])=>'<div class="history"><small>'+fmt(t)+'　'+h(u)+'</small><p>'+h(msg)+'</p></div>').join('')+'</div></div>';
+}
+async function sync(target=closed,operation){
+  if(busy)return;
+  lock(true);
+  let wrote=false;
+  el('notice').textContent='';el('issue').textContent='';
+  try{
+    if(operation){await operation();wrote=true}
+    const fresh=JSON.parse(await invoke('board',target));
+    data=fresh;closed=target;offset=data.now-Date.now();saved=data.now;
+    el('status').textContent='最終取得 '+fmt(saved)+'　•　60秒ごとに更新　•　高優先度は30分以内に折り返し'+(data.items.length>100?'　•　先頭101件のみ表示':'');
+    render();
+  }catch(err){
+    const msg=wrote?'保存済みです。再取得できないため「更新」を押してください。':err.message;
+    el(el('create').open?'issue':'notice').textContent=msg;
+    el('status').textContent='同期停止中 • 表示は最新でない可能性があります';
+  }finally{lock(false)}
+}
+el('cases').onclick=e=>{const b=e.target.closest('[data-pick]');if(b&&!busy){active=b.dataset.pick;render()}};
+el('detail').onclick=e=>{
+  const op=e.target.dataset.action,c=data.items.find(v=>v.id===active);
+  if(!op||!c||busy)return;
+  const note=el('note').value.trim();
+  if(!note){el('notice').textContent='処理結果またはメモを入力してください。';return}
+  if(op==='finish'&&!confirm('ケースと関連する折り返しを完了にしますか？'))return;
+  sync(op==='finish',async()=>{await invoke('changeCase',c.id,c.version,op,note);drafts.delete(c.id)});
+};
+el('refresh').onclick=()=>sync();
+el('current').onclick=()=>sync(false);
+el('archive').onclick=()=>sync(true);
+el('query').oninput=render;
+el('area').onchange=render;
+function suggest(){
+  const text=el('message').value.trim(),r=classify(text,catalog.map(p=>p[2]));
+  el('dept').value=apiAreas[r.dept];el('type').value=r.cat;el('urgent').checked=r.high;
+  el('suggest').textContent=text?(r.risk?'安全上の申告 • 責任者へ即時報告':r.answer?'店舗情報は未接続です。実際の台帳を確認してください。':'分類候補 • '+labels[r.cat]+' / '+departments[r.dept]):'事例を選ぶか、架空の内容を入力してください。';
+}
+function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')}
+el('newcase').onclick=()=>{key=newKey();el('message').value='';el('issue').textContent='';suggest();el('create').showModal()};
+el('cancel').onclick=()=>el('create').close();
+el('message').oninput=suggest;
+['サーモンに異物が入っていたとの申告','りんごの在庫はありますか？','レジで二重請求されたとの申告'].forEach((msg,i)=>el('ex'+(i+1)).onclick=()=>{el('message').value=msg;suggest()});
+el('submit').onclick=()=>{
+  const msg=el('message').value.trim();
+  if(!msg||/@|[0-9０-９][0-9０-９ ー()－-]{8,}[0-9０-９]/.test(msg)){el('issue').textContent='連絡先を含まない架空の事例を入力してください。';return}
+  sync(false,async()=>{
+    active=await invoke('openCase',key,msg,el('dept').value,el('type').value,el('urgent').checked);
+    el('query').value='';el('area').value='';el('create').close();
+  });
+};
+sync();
+setInterval(()=>{if(!document.hidden&&!el('create').open&&!busy&&document.activeElement!==el('note'))sync()},60000);
+
+</script></body></html>
+</apex:page>
