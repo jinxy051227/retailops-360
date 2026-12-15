@@ -1,33 +1,20 @@
-# Architecture, Scope and Assumptions
-
-## Scope
-The existing demo in Salesforce Developer Edition uses **standard Case and Task records** with a **record-triggered Flow**.
+# ケースから折り返しまで
 
 ```mermaid
-flowchart LR
-  I[Customer inquiry] --> C[Case with retail issue data]
-  C --> F{Record-triggered Flow}
-  F -->|Entry condition passes| T[Create linked follow-up Task]
-  F -->|Does not pass| N[No task created]
-  T --> S[Staff reviews follow-up]
+flowchart TD
+    A[ケースの保存] --> B{新規作成か}
+    B -->|はい| C[関連 ToDo を作成]
+    B -->|いいえ| D[処理なし]
+    C --> E[担当者が売場を確認]
+    E --> F[折り返し後に担当者が完了を記録]
 ```
 
-## Confirmed UI details (2026-12-15)
-- Flow: `RetailOps_360_High_Priority_Case_Follow_Up`
-- Status visible in Flow Builder: `有効` (active)
-- Flow type: record-triggered, Case creation; one visible condition.
-- Create Records element API name: `Create_Store_Follow_Up_Task`
-- Object: Task (`ToDo` in Japanese UI)
-- Task Subject: `売場確認・お客様への折り返し`
-- Related To: triggering Case Id
+V1 は Case の保存後に実行されます。Create_Store_Follow_Up_Task が Task.Subject に「売場確認・お客様への折り返し」、Task.WhatId に $Record.Id を設定します。担当者による確認と完了処理は手動です。
 
-**Not confirmed:** exact condition expression/values, trigger execution semantics, field definitions and permissions. Review original metadata rather than guessing.
+| Case 項目 | 定義 |
+|---|---|
+| Issue_Category__c | 選択リスト（Out of Stock / Product Inquiry / Complaint / Other） |
+| Store_Area__c | 選択リスト（Seafood / Produce / Grocery / Checkout / Other） |
+| Product_Name__c | テキスト（255文字） |
 
-## Portfolio integrity
-This is a learning PoC, **not a deployed production retail tool**. No claim of measured time savings, integration with a retailer's systems, or verified Apex/LWC/Agentforce implementation should be made without supporting evidence.
-
-## Future improvements
-- Export & version control actual Salesforce metadata.
-- Build anonymized demo data and reproducible tests.
-- Validate criteria, permissions and duplicate handling.
-- Capture a 2-minute demonstration showing Case creation -> resulting Task.
+3項目とも任意入力で、選択リストは定義済みの値に制限されます。V1 の説明文にある優先度と分類の条件は start 要素に存在しません。

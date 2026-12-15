@@ -1,41 +1,13 @@
-# Salesforce Metadata Export / 実設定の移行
+# メタデータの取得
 
-This repository does **not** yet contain actual Flow or Case-field metadata. The manifest lists expected API names to retrieve; check and correct them against your org.
+2026-12-15 に Developer Edition の Web Console で manifest/package.xml を指定し、SFDX: Retrieve Source in Manifest from Org で Flow 1件と Case のカスタム項目3件を取得しました。Flow の実行 API バージョンは 68.0 です。
 
-## 1. Setup
-Install [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli), then log in to **your own Developer Edition**:
+CLI で再取得する場合は、変更のない作業コピーで以下を実行します。
 
-```bash
+```sh
 sf org login web --alias retailops-dev
-sf org display --target-org retailops-dev
-```
-
-Do **not** paste an access token, Session ID, private key, or password into GitHub.
-
-## 2. Retrieve
-Run from the root of this project:
-
-```bash
 sf project retrieve start --manifest manifest/package.xml --target-org retailops-dev
+git diff -- force-app
 ```
 
-Expected paths, if the metadata API names are correct:
-
-- `force-app/main/default/objects/Case/fields/Issue_Category__c.field-meta.xml`
-- `force-app/main/default/objects/Case/fields/Store_Area__c.field-meta.xml`
-- `force-app/main/default/objects/Case/fields/Product_Name__c.field-meta.xml`
-- `force-app/main/default/flows/RetailOps_360_High_Priority_Case_Follow_Up.flow-meta.xml`
-
-If retrieval fails, check names in Setup/Flow Builder and adjust the manifest.
-
-## 3. Review before publishing
-- Verify Flow entry conditions, activation state and Task creation values.
-- Check field types, picklist values, descriptions, and needed permission sets.
-- Remove secrets, customer records, private names/emails, organization-specific identifiers and unrelated metadata.
-- Include dependencies only when required.
-- Validate on a separate scratch org or test org when feasible.
-
-## 4. Publish
-Commit reviewed metadata into `force-app/` and document test outcomes in `docs/test-plan.md`.
-
-Do **not** imply that the source here can be deployed until actual retrieved files and dependencies have been checked.
+差分の開始条件と Task の関連先を確認してください。接続情報、顧客データ、組織固有の識別子はコミットしません。画面レイアウト、権限セット、リストビューは取得範囲外です。別組織へのデプロイは未検証です。
