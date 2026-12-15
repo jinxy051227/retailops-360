@@ -10,5 +10,14 @@
     <members>RetailOps_360_High_Priority_Case_Follow_Up</members>
     <name>Flow</name>
   </types>
+  <types>
+    <members>RetailOpsBridge</members>
+    <name>ApexClass</name>
+  </types>
+  <types>
+    <members>RetailOpsDesk</members>
+    <name>ApexPage</name>
+  </types>
   <version>68.0</version>
 </Package>
+

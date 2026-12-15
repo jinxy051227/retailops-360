@@ -1,16 +1,31 @@
 # RetailOps 360
+**小売店の問い合わせを、交代後も追える折り返しタスクに。**
 
-小売店で受け付けた問い合わせから、売場での確認とお客様への折り返しが必要なケースを抽出する Salesforce の個人制作デモです。
+売場で確認が必要な問い合わせを担当者に引き継ぎ、誰がいつまでに折り返すかを記録する Salesforce Developer Edition の個人制作デモです。架空のスーパーで、20名が早番と遅番に分かれて働く場面を想定しました。
 
-## 例えば、在庫切れの問い合わせを受けたら
+## まずはデモを試す
 
-担当者がケースに「High」と「Out of Stock」を登録すると、元のケースに紐づく「売場確認・お客様への折り返し」が ToDo に追加されます。受付後に優先度が上がった場合や、分類を後から入力した場合にも対応します。同じケースに同名の未完了 ToDo があれば追加しません。
+[日本語デモをダウンロード](https://raw.githubusercontent.com/jinxy051227/retailops-360/main/demo/RetailOps360.html)してブラウザーで開きます。ソースが表示される場合は [HTML ファイル](demo/RetailOps360.html) の **Download raw file** から保存できます。インストールやログインは不要です。
 
-## 検証で見つけた課題と改善
+1. **品質の申告**　C008 を選ぶと、責任者への引き継ぎと折り返し期限を確認できます。
+2. **シフト交代**　「15時に交代」→「＋ 15分」で担当の変更と期限超過の通知を追えます。
+3. **定型の問い合わせ**　「新規受付」→「在庫」で回答を確認します。「店舗分析」で担当者に回した件数と自動回答を比較できます。
 
-V1 では開始条件が抜けており、架空の問い合わせ4件すべてに ToDo が作成されました。V2 では、作成時に条件を満たした2件だけに絞り込めました。残る2件も、後から条件を満たした時点で各1件が作成されました。
+[デモ手順・処理の境界](docs/demo.md)　·　[検証記録](docs/verification.md)　·　[在庫サンプル](demo/inventory.json)
 
-**2026年12月15日、Developer Edition で V2 を有効化。** 匿名 Apex で4件のケースを6段階にわたって検証し、件数とロールバックの確認に成功しました。実店舗での運用や業務時間の削減効果は未検証です。
+## 実装範囲
+
+| 層 | 実装 |
+|---|---|
+| Salesforce Flow | Case の優先度と問い合わせ分類を判定し、未完了の同名 ToDo がない場合のみ関連タスクを作成 |
+| Visualforce / Apex | [RetailOpsDesk](force-app/main/default/pages/RetailOpsDesk.page) で選択した条件を [RetailOpsBridge](force-app/main/default/classes/RetailOpsBridge.cls) に渡し、テストケース作成と件数確認後にロールバック |
+| 店舗シミュレーション | 20名の担当割り当て、交代、期限管理、責任者確認、集計、在庫 JSON 取り込み。データは画面内のみ |
+| 分類と返信 | [短文の類似度とルール](demo/engine.js)で分類。定型の在庫・営業時間照会に限定して回答を表示。顧客への送信なし |
+| Agentforce | [従業員用の日本語スクリプト](agent/RetailOps_Store_Assistant.agent)と、実行ユーザーの権限で未完了件数を取得するアクション。下書き段階。自動回答とは独立 |
+
+## 最初の検証で見つけた課題
+
+V1 では開始条件が抜け、4件すべてに ToDo が作成されました。V2 では条件を満たした2件だけに絞り、残る2件は後で条件が揃った時点で作成しました。検証に使ったケースは架空で、実店舗での効果は測定していません。
 
 - [フローの定義](force-app/main/default/flows/RetailOps_360_High_Priority_Case_Follow_Up.flow-meta.xml) · [ケースの追加項目](force-app/main/default/objects/Case/fields)
 - [処理の流れと制約](docs/architecture.md) · [V1 と V2 の比較](docs/test-plan.md)
