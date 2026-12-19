@@ -1,4 +1,27 @@
 # RetailOps 360
+
+**[お客様対応を試す](https://retail-lab-360-jp.drycress1024.chatgpt.site/)　｜　[Salesforce 体験版で引き継ぐ](https://retail-lab-360-jp.drycress1024.chatgpt.site/ops-crm/)**
+
+インストール・ログイン不要。公開版は架空データを使うブラウザー内のシミュレーションです。Salesforce 組織には接続しません。再読込すると入力内容は消えます。
+
+- **単体版**　「15時に交代」を押し、C008 の担当者と期限を確認します。
+- **Salesforce 体験版**　「水産担当に確認中」とメモを入力して「自分が引き受ける」を押し、結果を記録して完了します。
+
+<details>
+<summary>開発組織での処理の流れと検証記録</summary>
+
+```mermaid
+flowchart TD
+  A[Case 登録・更新] --> B{高優先度で分類済みの条件を新たに満たす}
+  B -->|はい| C{未完了の同名 ToDo がある}
+  B -->|いいえ| D[作成なし]
+  C -->|はい| D
+  C -->|いいえ| E[折り返し ToDo を作成]
+```
+
+[実機検証の記録](docs/verification.md) · [Flow の設定](force-app/main/default/flows/RetailOps_360_High_Priority_Case_Follow_Up.flow-meta.xml)
+</details>
+
 **小売店の問い合わせを、交代後も追える折り返しタスクに。**
 
 売場で確認が必要な問い合わせを担当者に引き継ぎ、誰がいつまでに折り返すかを記録する Salesforce Developer Edition の個人制作デモです。架空のスーパーで、20名が早番と遅番に分かれて働く場面を想定しました。
